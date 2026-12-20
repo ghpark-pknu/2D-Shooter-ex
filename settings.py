@@ -34,6 +34,11 @@ PLAYER_SPEED = 6
 # 총알
 BULLET_SPEED = 10
 
+# 하트 아이템
+HEART_DROP_CHANCE = 0.15  # 적을 맞혔을 때 하트가 떨어질 확률 (0~1)
+HEART_SPEED = 2  # 하트가 떨어지는 속도 (픽셀/프레임)
+MAX_LIVES = 5  # 하트로 늘릴 수 있는 생명의 최대값
+
 # 적
 ENEMY_SPEED_MIN = 2
 ENEMY_SPEED_MAX = 4

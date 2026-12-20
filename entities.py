@@ -6,6 +6,7 @@ import pygame
 
 from settings import (
     ASSET_DIR, WIDTH, HEIGHT,
+    RED, HEART_SPEED,
     PLAYER_FRAME, BULLET_FRAME, ENEMY_FRAMES,
     BACKGROUND_IMAGE, CLOUDS_IMAGE, BACKGROUND_SCALE, BACKGROUND_SPEED, CLOUDS_SPEED,
     PLAYER_SPEED, BULLET_SPEED, ENEMY_SPEED_MIN, ENEMY_SPEED_MAX,
@@ -88,6 +89,24 @@ class Bullet(pygame.sprite.Sprite):
         if self.rect.bottom < 0:
             self.kill()
 
+class Heart(pygame.sprite.Sprite):
+    """적을 맞히면 가끔 떨어지는 하트. 플레이어가 먹으면 생명이 1 늘어난다."""
+
+    def __init__(self, center):
+        super().__init__()
+        size = 24
+        r = size // 4
+        self.image = pygame.Surface((size, size), pygame.SRCALPHA)
+        pygame.draw.circle(self.image, RED, (r, r + 2), r)  # 왼쪽 둥근 부분
+        pygame.draw.circle(self.image, RED, (size - r, r + 2), r)  # 오른쪽 둥근 부분
+        pygame.draw.polygon(self.image, RED, [(0, r + 3), (size, r + 3), (size // 2, size - 1)])  # 아래 뾰족한 부분
+        self.rect = self.image.get_rect(center=center)
+
+    def update(self):
+        self.rect.y += HEART_SPEED
+
+        if self.rect.top > HEIGHT:
+            self.kill()
 
 class Enemy(pygame.sprite.Sprite):
     """화면 위에서 나타나 아래로 내려오는 적. 세 종류 중 하나가 무작위로 나온다."""
