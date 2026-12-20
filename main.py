@@ -1,14 +1,16 @@
 """종스크롤 슈팅 게임. 실행: python main.py"""
+import random
 import sys
 
 import pygame
 
 from settings import (
+    HEART_DROP_CHANCE, MAX_LIVES,
     WIDTH, HEIGHT, FPS, TITLE, HIGHSCORE_FILE,
     ENEMY_SPAWN_MS, START_LIVES, SCORE_PER_ENEMY,
     WHITE, YELLOW, RED, HUD_SHADE, GAME_OVER_SHADE,
 )
-from entities import Background, Player, Enemy
+from entities import Background, Player, Enemy, Heart
 
 SPAWN_ENEMY = pygame.USEREVENT + 1
 
@@ -48,6 +50,7 @@ class Game:
     def reset(self):
         self.all_sprites = pygame.sprite.Group()
         self.bullets = pygame.sprite.Group()
+        self.hearts = pygame.sprite.Group()
         self.enemies = pygame.sprite.Group()
         self.player = Player()
         self.all_sprites.add(self.player)
@@ -99,11 +102,17 @@ class Game:
         self.player.update(pygame.key.get_pressed())
         self.bullets.update()
         self.enemies.update()
+        self.hearts.update()
 
         kill_enemies_dict = pygame.sprite.groupcollide(self.bullets, self.enemies, True, True)
         kill_enemies_set = set()
         for i in kill_enemies_dict.values():
             kill_enemies_set.update(i)
+        for enemy in kill_enemies_set:  # 맞힌 적 자리에서 일정 확률로 하트가 떨어짐
+            if random.random() < HEART_DROP_CHANCE:
+                heart = Heart(enemy.rect.center)
+                self.hearts.add(heart)
+                self.all_sprites.add(heart)
 
         self.score= self.score+len(kill_enemies_set)*SCORE_PER_ENEMY
 
