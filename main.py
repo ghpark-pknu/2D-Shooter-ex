@@ -113,6 +113,9 @@ class Game:
                 heart = Heart(enemy.rect.center)
                 self.hearts.add(heart)
                 self.all_sprites.add(heart)
+        picked = pygame.sprite.spritecollide(self.player, self.hearts, True)
+        if picked:  # 하트 하나당 생명 +1, 최대 MAX_LIVES
+            self.lives = min(self.lives + len(picked), MAX_LIVES)
 
         self.score= self.score+len(kill_enemies_set)*SCORE_PER_ENEMY
 
