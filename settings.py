@@ -30,6 +30,7 @@ CLOUDS_SPEED = 2
 
 # 플레이어
 PLAYER_SPEED = 6
+BOMB_COUNT = 3 # 한 판에 쓸 수 있는 폭탄 수 
 
 # 총알
 BULLET_SPEED = 10

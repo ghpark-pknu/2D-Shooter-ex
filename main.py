@@ -7,6 +7,7 @@ from settings import (
     WIDTH, HEIGHT, FPS, TITLE, HIGHSCORE_FILE,
     ENEMY_SPAWN_MS, START_LIVES, SCORE_PER_ENEMY,
     WHITE, YELLOW, RED, HUD_SHADE, GAME_OVER_SHADE,
+    BOMB_COUNT,
 )
 from entities import Background, Player, Enemy
 
@@ -54,6 +55,7 @@ class Game:
         self.score = 0
         self.lives = START_LIVES
         self.game_over = False
+        self.bombs = BOMB_COUNT # 남은 폭탄 수 
 
     # ---------------- 입력 ----------------
     def handle_events(self):
@@ -78,6 +80,9 @@ class Game:
 
                 elif event.key == pygame.K_r and self.game_over:
                     self.reset()
+
+                elif event.key == pygame.K_r and not self.game_over:
+                    self.use_bomb()
 
     def handle_title_event(self, event):
         if event.type == pygame.KEYDOWN:
@@ -123,6 +128,16 @@ class Game:
         if self.score > self.high_score:
             self.high_score = self.score
             save_high_score(self.high_score)
+
+    def use_bomb(self):
+        """폭탄: 화면에 들어온 적을 모두 없애고, 없앤 적 하나당 SCORE_PER_ENEMY 점을 더한다."""
+        if self.bombs <= 0:
+            return
+        self.bombs -= 1
+        for enemy in list(self.enemies):
+            if enemy.rect.bottom > 0:  # 아직 화면 위에 숨어 있는 적은 제외
+                enemy.kill()
+                self.score += SCORE_PER_ENEMY
 
     # ---------------- 그리기 ----------------
     def draw_text(self, text, font, color, **position):
