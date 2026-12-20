@@ -81,7 +81,7 @@ class Game:
                 elif event.key == pygame.K_r and self.game_over:
                     self.reset()
 
-                elif event.key == pygame.K_r and not self.game_over:
+                elif event.key == pygame.K_b and not self.game_over:
                     self.use_bomb()
 
     def handle_title_event(self, event):
