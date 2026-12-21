@@ -105,7 +105,7 @@ class Heart(pygame.sprite.Sprite):
     def update(self):
         self.rect.y += HEART_SPEED
 
-        if self.rect.top > HEIGHT:
+        if self.rect.top >= HEIGHT:
             self.kill()
 
 class Enemy(pygame.sprite.Sprite):
