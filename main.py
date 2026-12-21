@@ -193,7 +193,7 @@ class Game:
         for i, line in enumerate(controls):
             self.draw_text(line, self.font, WHITE, center=(cx, 370 + i * 34))
         if pygame.time.get_ticks() // 500 % 2 == 0:
-            self.draw_text("Press SPACE to start", self.font, YELLOW, center=(cx, 540))
+            self.draw_text("Press SPACE to start", self.font, YELLOW, center=(cx, 590))
 
     def draw_game_over(self):
         cx = WIDTH // 2
