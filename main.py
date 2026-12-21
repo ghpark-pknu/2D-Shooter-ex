@@ -156,7 +156,7 @@ class Game:
             return
         self.bombs -= 1
         for enemy in list(self.enemies):
-            if enemy.rect.bottom > 0:  # 아직 화면 위에 숨어 있는 적은 제외
+            if enemy.rect.bottom > 0 and enemy.rect.top < HEIGHT:  # 화면에 조금이라도 보이는 적만
                 enemy.kill()
                 self.score += SCORE_PER_ENEMY
 
